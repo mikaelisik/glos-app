@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Language Quiz</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header class="student-header">
+            <h1 id="quizTitle">📖 Loading...</h1>
+            <div class="score-display">
+                <div class="score-item">
+                    <span class="score-label">Correct:</span>
+                    <span id="correctCount" class="score-value known">0</span>
+                </div>
+                <div class="score-item">
+                    <span class="score-label">Wrong:</span>
+                    <span id="wrongCount" class="score-value learning">0</span>
+                </div>
+                <div class="score-item">
+                    <span class="score-label">Progress:</span>
+                    <span id="progressCount" class="score-value">0/0</span>
+                </div>
+            </div>
+        </header>
+
+        <div id="errorMessage" class="error-message" style="display: none;">
+            <p>⚠️ Could not load the quiz. Please check the link from your teacher.</p>
+        </div>
+
+        <div id="quizContainer" class="quiz-container" style="display: none;">
+            <div class="quiz-card">
+                <div class="question-section">
+                    <div class="question-label" id="questionLabel">Translate to Swedish:</div>
+                    <div class="question-word" id="questionWord">---</div>
+                </div>
+
+                <div class="answer-section">
+                    <input type="text" id="answerInput" placeholder="Type your answer..." autocomplete="off">
+                    <button id="checkBtn" class="btn btn-primary">Check Answer</button>
+                </div>
+
+                <div id="feedbackSection" class="feedback-section" style="display: none;">
+                    <div id="feedbackMessage" class="feedback-message"></div>
+                    <button id="nextBtn" class="btn btn-secondary">Next Word →</button>
+                </div>
+            </div>
+        </div>
+
+        <div id="completionSection" class="completion-section" style="display: none;">
+            <div class="card success-card">
+                <h2>🎉 Quiz Complete!</h2>
+                <div class="final-score">
+                    <p>You got <span id="finalCorrect">0</span> out of <span id="finalTotal">0</span> correct!</p>
+                    <p class="percentage" id="finalPercentage">0%</p>
+                </div>
+                <button id="restartBtn" class="btn btn-primary">Try Again</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="quiz.js"></script>
+</body>
+</html>
